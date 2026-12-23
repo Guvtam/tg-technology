@@ -1,0 +1,24 @@
+<section id="precios" class="container tg-precios">
+    <span class="section-label">Tarifario en pesos chilenos</span>
+    <h2>Servicios, paquetes y planes</h2>
+    <p>Valores de referencia antes de impuestos. Confirmamos el alcance y el precio final por escrito.</p>
+    {% for grupo, opciones in grupos %}
+    <details {% if forloop.counter <= 2 %}open{% endif %}>
+        <summary>{{ grupo }} ({{ opciones|length }})</summary>
+        {% if grupo == "Planes mensuales" %}
+        <p>Pago mensual anticipado. Horas no acumulables y primera respuesta en hasta dos días hábiles. La implementación inicial se cotiza aparte.</p>
+        {% endif %}
+        <div class="tg-lista">
+        {% for opcion in opciones %}
+            <article>
+                <h3>{{ opcion.nombre }}</h3>
+                <strong>{{ opcion.clp }} <small>/ {{ opcion.unidad|lower }}</small></strong>
+                <p>{{ opcion.detalle }}</p>
+                <a href="?cotizar={{ opcion.codigo }}#contacto" aria-label="Cotizar {{ opcion.nombre }}">Solicitar cotización →</a>
+            </article>
+        {% endfor %}
+        </div>
+    </details>
+    {% endfor %}
+    <p>Hosting, dominio, licencias y comisiones de pago se presupuestan por separado.</p>
+</section>

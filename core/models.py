@@ -6,6 +6,7 @@ from django.db import models
 
 class ContactRequest(models.Model):
     SERVICE_CHOICES = [
+        ("consulting", "Consultoría tecnológica"),
         ("web", "Página web"),
         ("system", "Sistema web"),
         ("data", "Análisis de datos"),

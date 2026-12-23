@@ -69,6 +69,17 @@ def notify_contact_whatsapp(contact_id):
 
 
 def home(request):
+    from .tarifario import POR_CODIGO, TARIFARIO
+
+    grupos = [
+        (nombre, [i for i in TARIFARIO if i["area"] == area])
+        for area, nombre in [
+            ("Paquete", "Paquetes"), ("Plan", "Planes mensuales"),
+            ("Consultoría", "Consultoría tecnológica"), ("Desarrollo", "Desarrollo web y sistemas"),
+            ("Análisis", "Análisis de datos"), ("Soporte", "Soporte"),
+            ("Infraestructura", "Hosting y dominio"),
+        ]
+    ]
     if request.method == "POST":
         form = ContactRequestForm(request.POST)
         wants_json = request.headers.get("Accept") == "application/json"
@@ -94,13 +105,22 @@ def home(request):
         if wants_json:
             return JsonResponse({"errors": form.errors.get_json_data()}, status=422)
     else:
-        form = ContactRequestForm()
+        elegido = POR_CODIGO.get(request.GET.get("cotizar"))
+        inicial = {}
+        if elegido:
+            inicial = {
+                "service": elegido["servicio"],
+                "message": f"Me interesa {elegido['nombre']} ({elegido['codigo']}, "
+                           f"{elegido['clp']} por {elegido['unidad'].lower()}). ",
+            }
+        form = ContactRequestForm(initial=inicial)
 
     return render(
         request,
         "core/home.html",
         {
             "contact_form": form,
+            "grupos": grupos,
         },
     )
 

@@ -1,0 +1,11 @@
+.tg-precios {padding-block: 4rem; scroll-margin-top: 6rem}
+.tg-precios h2 {font-size: clamp(2rem,4vw,3rem); line-height: 1.15}
+.tg-precios p {margin-block: 1rem; line-height: 1.6}
+.tg-precios details {border-top: 1px solid #83a9aa80}
+.tg-precios summary {cursor: pointer; padding: 1.25rem 0; font-size: 1.2rem; font-weight: 700}
+.tg-lista {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,255px),1fr)); gap: 1rem; padding-bottom: 2rem}
+.tg-lista article {background: #f0f9f8; color: #133337; padding: 1.4rem; display: flex; flex-direction: column; border-radius: 1rem}
+.tg-lista article :is(h3,p) {color: inherit}
+.tg-lista strong {color: #006a69; font-size: 1.45rem; margin-top: .7rem}
+.tg-lista small {font-size: .9rem}
+.tg-lista a {color: #006260; margin-top: auto; font-weight: 700; text-decoration: underline}
