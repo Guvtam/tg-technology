@@ -4,6 +4,7 @@
 {% block content %}
     {% include "core/sections/hero.html" %}
     {% include "core/sections/services.html" %}
+    {% include "core/sections/precios.html" %}
     {% include "core/sections/process.html" %}
     {% include "core/sections/projects.html" %}
     {% include "core/sections/why_us.html" %}
@@ -28,6 +29,7 @@
 {% endblock %}
 
 {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/precios.css' %}">
     <link rel="stylesheet" href="{% static 'css/contact-feedback.css' %}">
 {% endblock %}
 
